@@ -1,0 +1,1137 @@
+<!-- ... existing code ... -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>大明：乾清宫密令</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #0B0908;
+      --crimson: #5C1616;
+      --crimson-bright: #8F1D1D;
+      --gold: #D4AF37;
+      --gold-bright: #F0D275;
+      --ink-paper: #EFE2C6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #050403;
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(92, 22, 22, 0.22), transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(212, 175, 55, 0.08), transparent 50%);
+      color: var(--ink-paper);
+      font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* 竖屏手机端优先：移动端全屏，桌面端呈 9:16 竖屏宫廷机匣 */
+    .phone-frame {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      max-width: 460px;
+      max-height: 920px;
+      background-color: var(--bg-void);
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(212, 175, 55, 0.28),
+        0 24px 80px rgba(0, 0, 0, 0.92);
+    }
+
+    @media (min-width: 640px) {
+      .phone-frame {
+        height: min(94dvh, 880px);
+        border-radius: 28px;
+      }
+    }
+
+    /* 顶部竖屏电影画卷区（约占屏幕 42%-46% 高度） */
+    .cinema-stage {
+      position: relative;
+      width: 100%;
+      height: 44%;
+      min-height: 220px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(120, 32, 24, 0.35), rgba(11, 9, 8, 0.95) 75%),
+        linear-gradient(180deg, #160e0b 0%, #0B0908 100%);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    /* 精致古风暗调降级画卷（生图失败或无 Key 时自动呈现） */
+    .fallback-scroll-art {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 65% 28%, rgba(212, 145, 52, 0.22), transparent 42%),
+        radial-gradient(circle at 25% 75%, rgba(92, 22, 22, 0.36), transparent 55%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(212, 175, 55, 0.03) 0px,
+          rgba(212, 175, 55, 0.03) 1px,
+          transparent 1px,
+          transparent 36px
+        ),
+        linear-gradient(180deg, #17100d 0%, #0d0908 60%, #080605 100%);
+      z-index: 0;
+    }
+
+    /* 电影级 Ken Burns 缓慢推拉镜头 */
+    @keyframes kenBurnsPortrait {
+      0% { transform: scale(1.02) translate(0%, 0%); }
+      50% { transform: scale(1.13) translate(-1.8%, -1.2%); }
+      100% { transform: scale(1.02) translate(0%, 0%); }
+    }
+
+    .scene-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.1s ease-in-out;
+      animation: kenBurnsPortrait 26s ease-in-out infinite;
+      filter: brightness(0.66) contrast(1.08) saturate(0.94);
+      z-index: 1;
+    }
+
+    .scene-bg-image.active {
+      opacity: 1;
+    }
+
+    .stage-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(11, 9, 8, 0.82) 0%, rgba(11, 9, 8, 0.08) 38%, rgba(11, 9, 8, 0.55) 78%, rgba(11, 9, 8, 0.98) 100%);
+    }
+
+    @keyframes candleFlicker {
+      0%, 100% { opacity: 0.16; }
+      35% { opacity: 0.25; }
+      65% { opacity: 0.14; }
+      85% { opacity: 0.22; }
+    }
+
+    .candle-glow {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 88%, rgba(212, 132, 42, 0.34), transparent 58%);
+      animation: candleFlicker 5s ease-in-out infinite;
+    }
+
+    #dust-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* 宣纸暗纹与宫廷面板 */
+    .palace-sheet {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(212, 175, 55, 0.06), transparent 45%),
+        linear-gradient(180deg, rgba(22, 16, 13, 0.96) 0%, rgba(11, 9, 8, 0.99) 100%);
+    }
+
+    .glass-card {
+      background: rgba(24, 17, 14, 0.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 175, 55, 0.26);
+    }
+
+    .drawer-panel {
+      background: linear-gradient(180deg, rgba(20, 14, 11, 0.98) 0%, rgba(10, 8, 7, 0.99) 100%);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(212, 175, 55, 0.42);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer-panel.closed {
+      transform: translateY(100%);
+    }
+
+    .seal-btn {
+      background: linear-gradient(180deg, #8F1D1D 0%, #5C1616 100%);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      color: #F7ECD5;
+      box-shadow: 0 4px 16px rgba(92, 22, 22, 0.55);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .seal-btn:active:not(:disabled) {
+      transform: scale(0.96);
+      filter: brightness(1.1);
+    }
+    .seal-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .thumb-btn {
+      background: rgba(25, 18, 14, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: #EFE2C6;
+      transition: all 0.16s ease;
+    }
+    .thumb-btn:active:not(:disabled) {
+      transform: scale(0.96);
+      border-color: var(--gold);
+      background: rgba(92, 22, 22, 0.55);
+    }
+    .thumb-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    @keyframes msgRise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-item {
+      animation: msgRise 0.32s ease-out forwards;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    .pulse-gold {
+      animation: pulseGold 1.6s ease-in-out infinite;
+    }
+
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: rgba(11, 9, 8, 0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <!-- 竖屏手机容器 -->
+  <div id="phone-app" class="phone-frame flex flex-col">
+
+    <!-- 顶部 44% 竖屏电影画卷区 -->
+    <section class="cinema-stage shrink-0">
+      <div class="fallback-scroll-art"></div>
+      <img id="bg-layer-a" class="scene-bg-image" alt="大明宫廷场景" />
+      <img id="bg-layer-b" class="scene-bg-image" alt="大明宫廷场景" />
+      <div class="stage-vignette"></div>
+      <div class="candle-glow"></div>
+      <canvas id="dust-canvas"></canvas>
+
+      <!-- 画卷顶部悬浮栏：片名、音控、重启 -->
+      <div class="relative z-10 px-3.5 pt-3 pb-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-7 h-7 shrink-0 rounded-md bg-gradient-to-br from-[#8F1D1D] to-[#260909] border border-[#D4AF37]/70 flex items-center justify-center text-[#F0D275] font-black text-sm shadow">
+            明
+          </span>
+          <div class="min-w-0">
+            <h1 class="text-xs sm:text-sm font-bold tracking-[0.2em] text-[#F0D275] truncate">
+              大明：乾清宫密令
+            </h1>
+            <p id="scene-subtitle" class="text-[10px] text-[#EFE2C6]/80 tracking-[0.12em] truncate">
+              第一幕 · 天启七年秋 · 乾清宫暖阁深夜
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="art-status-badge" class="hidden px-2 py-0.5 rounded-full bg-black/65 border border-[#D4AF37]/40 text-[9px] text-[#F0D275] pulse-gold">
+            画卷绘就中
+          </span>
+          <button id="sound-btn" type="button" onclick="toggleAudio()" class="w-7 h-7 rounded-lg bg-black/60 border border-[#D4AF37]/35 text-xs text-[#EFE2C6] flex items-center justify-center active:scale-95">
+            🔊
+          </button>
+          <button type="button" onclick="openConfirmReset()" class="px-2 py-1 rounded-lg bg-black/60 border border-stone-500/35 text-[10px] text-stone-300 active:scale-95">
+            重开
+          </button>
+        </div>
+      </div>
+
+      <!-- 锦衣卫随身法器快捷状态条（内购/御赐道具余量） -->
+      <div class="relative z-10 px-3.5 flex items-center gap-1.5 overflow-x-auto pb-1">
+        <button type="button" onclick="triggerIncenseRollback()" id="incense-pill" class="px-2.5 py-1 rounded-full bg-black/65 border border-[#D4AF37]/40 text-[10px] text-[#F0D275] flex items-center gap-1 shrink-0 active:scale-95">
+          <span>🕯️ 龙涎逆旅香</span>
+          <span id="count-incense" class="font-bold text-amber-200">×2</span>
+        </button>
+        <button type="button" onclick="triggerBloodEdict()" id="edict-pill" class="px-2.5 py-1 rounded-full bg-black/65 border border-red-700/50 text-[10px] text-rose-200 flex items-center gap-1 shrink-0 active:scale-95">
+          <span>🪶 血诏飞鱼令</span>
+          <span id="count-edict" class="font-bold text-amber-200">×2</span>
+        </button>
+        <button type="button" onclick="triggerTreasuryIngot()" id="ingot-pill" class="px-2.5 py-1 rounded-full bg-black/65 border border-amber-600/45 text-[10px] text-amber-200 flex items-center gap-1 shrink-0 active:scale-95">
+          <span>🪙 内帑金锭</span>
+          <span id="count-ingot" class="font-bold text-amber-200">×1</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 中下部：锦衣卫指挥使对话与剧情推演区 -->
+    <section class="palace-sheet flex-1 min-h-0 flex flex-col px-3.5 pt-2.5 pb-2 overflow-hidden">
+      <div id="dialogue-stream" class="flex-1 overflow-y-auto pr-1 space-y-3 flex flex-col">
+        <!-- 实时对话流 -->
+      </div>
+
+      <!-- 快捷追问条（横向滑动，不占过多竖屏高度） -->
+      <div id="quick-suggestions" class="flex items-center gap-1.5 overflow-x-auto pt-2 pb-1 shrink-0">
+        <!-- 动态生成 -->
+      </div>
+    </section>
+
+    <!-- 底部竖屏拇指友好操作栏 -->
+    <footer class="bg-[#0B0908] border-t border-[#D4AF37]/30 px-3 pt-2 pb-3 shrink-0 space-y-2">
+      <!-- 拇指三键：司礼监密档 / 悔批回退 / 内帑密库 -->
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="openDrawer('dossier')" class="thumb-btn py-2 px-2 rounded-xl text-[11px] font-bold tracking-wider flex items-center justify-center gap-1">
+          <span>📜</span>
+          <span>司礼监密档</span>
+        </button>
+        <button id="rollback-btn" type="button" onclick="triggerIncenseRollback()" class="thumb-btn py-2 px-2 rounded-xl text-[11px] font-bold tracking-wider flex items-center justify-center gap-1">
+          <span>🕯️</span>
+          <span>悔批回退</span>
+        </button>
+        <button type="button" onclick="openDrawer('vault')" class="thumb-btn py-2 px-2 rounded-xl text-[11px] font-bold tracking-wider flex items-center justify-center gap-1 border-amber-500/45 text-[#F0D275]">
+          <span>🪙</span>
+          <span>内帑密库</span>
+        </button>
+      </div>
+
+      <!-- 自然语言密旨输入框 -->
+      <form id="command-form" onsubmit="handleFormSubmit(event)" class="glass-card rounded-2xl p-1.5 flex items-end gap-1.5">
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between px-2 pt-0.5">
+            <span class="text-[9px] text-[#D4AF37]/85 tracking-[0.16em] font-semibold">
+              乾清宫朱批 · 追问或降旨
+            </span>
+            <span id="busy-label" class="hidden text-[9px] text-[#F0D275] pulse-gold">
+              锦衣卫密查推演中…
+            </span>
+          </div>
+          <textarea
+            id="user-input"
+            rows="1"
+            placeholder="问询密报或颁布圣旨（回车即送）…"
+            class="w-full bg-transparent text-[#EFE2C6] placeholder-[#EFE2C6]/35 text-xs sm:text-sm px-2 py-1 focus:outline-none resize-none max-h-20 leading-snug"
+            onkeydown="handleInputKeydown(event)"
+          ></textarea>
+        </div>
+        <button id="send-btn" type="submit" class="seal-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold tracking-[0.16em]">
+          递出密旨
+        </button>
+      </form>
+    </footer>
+
+    <!-- 抽屉遮罩 -->
+    <div id="drawer-backdrop" onclick="closeDrawer()" class="hidden fixed inset-0 z-30 bg-black/65"></div>
+
+    <!-- 抽屉 1：司礼监密档（模糊国运 + 历史快照大事记） -->
+    <aside id="dossier-drawer" class="drawer-panel closed fixed inset-x-0 bottom-0 z-40 h-[78%] rounded-t-3xl p-4 flex flex-col">
+      <div class="flex items-center justify-between border-b border-[#D4AF37]/25 pb-2.5 mb-3">
+        <div>
+          <h2 class="text-sm font-bold text-[#F0D275] tracking-[0.2em]">📜 司礼监密档</h2>
+          <p class="text-[10px] text-stone-400 mt-0.5">隐秘朝局态势 · 已存快照：<span id="snapshot-count">0</span> 步</p>
+        </div>
+        <button type="button" onclick="closeDrawer()" class="w-8 h-8 rounded-full border border-[#D4AF37]/35 text-xs text-[#EFE2C6] flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto space-y-4 pr-1 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div class="p-2.5 rounded-xl bg-black/50 border border-[#D4AF37]/20">
+            <div class="text-[10px] text-stone-400">💰 内帑国库</div>
+            <div id="st-treasury" class="font-bold text-amber-300 mt-0.5">内帑拮据</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-black/50 border border-[#D4AF37]/20">
+            <div class="text-[10px] text-stone-400">⚖️ 东林清流</div>
+            <div id="st-donglin" class="font-bold text-sky-300 mt-0.5">暗中串联</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-black/50 border border-[#D4AF37]/20">
+            <div class="text-[10px] text-stone-400">🕯️ 阉党余孽</div>
+            <div id="st-eunuch" class="font-bold text-purple-300 mt-0.5">惊惶未定</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-black/50 border border-[#D4AF37]/20">
+            <div class="text-[10px] text-stone-400">🛡️ 关外边患</div>
+            <div id="st-qing" class="font-bold text-orange-300 mt-0.5">虎视眈眈</div>
+          </div>
+          <div class="col-span-2 p-2.5 rounded-xl bg-black/50 border border-[#D4AF37]/20 flex items-center justify-between">
+            <span class="text-[10px] text-stone-400">🔥 中原流寇</span>
+            <span id="st-rebel" class="font-bold text-rose-300">暗流涌动</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold text-[#F0D275] tracking-[0.16em] mb-2">乾清宫大事记</div>
+          <div id="dossier-chronicle" class="space-y-2"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 抽屉 2：内帑密库 / 供奉（克制的内购体验） -->
+    <aside id="vault-drawer" class="drawer-panel closed fixed inset-x-0 bottom-0 z-40 h-[78%] rounded-t-3xl p-4 flex flex-col">
+      <div class="flex items-center justify-between border-b border-[#D4AF37]/25 pb-2.5 mb-3">
+        <div>
+          <h2 class="text-sm font-bold text-[#F0D275] tracking-[0.2em]">🪙 内帑密库 · 司礼监供奉</h2>
+          <p class="text-[10px] text-stone-400 mt-0.5">模拟内购体验 · 仅作改命法器，不涉数值剧透</p>
+        </div>
+        <button type="button" onclick="closeDrawer()" class="w-8 h-8 rounded-full border border-[#D4AF37]/35 text-xs text-[#EFE2C6] flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto space-y-3 pr-1 text-xs">
+        <!-- 法器即时调用区 -->
+        <div class="p-3 rounded-2xl bg-black/50 border border-[#D4AF37]/30 space-y-2">
+          <div class="text-[11px] font-bold text-[#F0D275] tracking-wider">现有内廷法器</div>
+          <div class="flex items-center justify-between py-1 border-b border-white/5">
+            <div>
+              <div class="font-bold text-[#EFE2C6]">🕯️ 龙涎逆旅香（余 <span id="vault-incense">2</span>）</div>
+              <div class="text-[10px] text-stone-400">焚香回溯上一幕快照，重做朱批</div>
+            </div>
+            <button type="button" onclick="closeDrawer(); triggerIncenseRollback();" class="seal-btn px-3 py-1.5 rounded-lg text-[11px] font-bold">
+              焚香悔批
+            </button>
+          </div>
+          <div class="flex items-center justify-between py-1 border-b border-white/5">
+            <div>
+              <div class="font-bold text-[#EFE2C6]">🪶 血诏飞鱼令（余 <span id="vault-edict">2</span>）</div>
+              <div class="text-[10px] text-stone-400">逼出更深层阴谋与潜伏反噬预警</div>
+            </div>
+            <button type="button" onclick="closeDrawer(); triggerBloodEdict();" class="thumb-btn px-3 py-1.5 rounded-lg text-[11px] font-bold border-[#D4AF37]/50">
+              颁发血诏
+            </button>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <div>
+              <div class="font-bold text-[#EFE2C6]">🪙 内帑金锭（余 <span id="vault-ingot">1</span>）</div>
+              <div class="text-[10px] text-stone-400">调拨江南暗仓密银，缓和燃眉财政</div>
+            </div>
+            <button type="button" onclick="closeDrawer(); triggerTreasuryIngot();" class="thumb-btn px-3 py-1.5 rounded-lg text-[11px] font-bold border-[#D4AF37]/50">
+              提拨密银
+            </button>
+          </div>
+        </div>
+
+        <!-- 克制模拟供奉档位（2档） -->
+        <div class="text-[11px] font-bold text-[#F0D275] tracking-wider pt-1">内廷供奉档位（模拟内购）</div>
+
+        <div class="p-3 rounded-2xl glass-card flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-[#F0D275]">御赐龙涎悔批匣 · ¥6（模拟）</div>
+            <div class="text-[10px] text-stone-300 mt-0.5">含【龙涎逆旅香 ×3】+【血诏飞鱼令 ×2】</div>
+          </div>
+          <button type="button" onclick="simulatePurchase('incense_pack')" class="seal-btn shrink-0 px-3 py-2 rounded-xl text-[11px] font-bold">
+            模拟供奉
+          </button>
+        </div>
+
+        <div class="p-3 rounded-2xl glass-card flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-[#F0D275]">江南暗仓密银匣 · ¥18（模拟）</div>
+            <div class="text-[10px] text-stone-300 mt-0.5">含【内帑金锭 ×3】+【龙涎逆旅香 ×2】+【血诏飞鱼令 ×2】</div>
+          </div>
+          <button type="button" onclick="simulatePurchase('treasury_pack')" class="seal-btn shrink-0 px-3 py-2 rounded-xl text-[11px] font-bold">
+            模拟供奉
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 重启确认浮层 -->
+    <div id="reset-confirm-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+      <div class="glass-card rounded-2xl w-full max-w-xs p-5 text-center border border-[#D4AF37]/45">
+        <h3 class="text-sm font-bold text-[#F0D275] tracking-widest mb-1.5">重返天启七年秋？</h3>
+        <p class="text-[11px] text-stone-300 leading-relaxed mb-4">
+          当前剧情快照与推演将被清空，是否重新推开乾清宫殿门？
+        </p>
+        <div class="flex justify-center gap-2.5">
+          <button type="button" onclick="closeConfirmReset()" class="px-3.5 py-1.5 rounded-xl border border-stone-600 text-xs text-stone-300">
+            且慢
+          </button>
+          <button type="button" onclick="closeConfirmReset(); initSession();" class="seal-btn px-3.5 py-1.5 rounded-xl text-xs font-bold">
+            确认重开
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================
+    // 接口配置（无 Key 或网络异常时自动平滑降级，绝不卡死）
+    // =========================================================
+    const apiKey = "";
+    const TEXT_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+    const IMAGE_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`;
+
+    // =========================================================
+    // 核心状态与历史快照栈
+    // =========================================================
+    let state = {
+      act: 1,
+      timeLocation: "天启七年秋 · 乾清宫暖阁深夜",
+      activeBgLayer: "a",
+      currentImageUrl: "",
+      isBusy: false,
+      items: {
+        incense: 2, // 龙涎逆旅香（悔批回退）
+        edict: 2,   // 血诏飞鱼令（深挖隐秘/暗算预警）
+        ingot: 1    // 内帑金锭（江南暗仓提银救急）
+      },
+      status: {
+        treasury: "内帑拮据",
+        donglin: "暗中串联",
+        eunuch: "惊惶未定",
+        qing: "虎视眈眈",
+        rebel: "暗流涌动"
+      },
+      chronicle: [],
+      messages: [],    // [{ role, narration, dialogue, label }]
+      chatHistory: [], // Gemini 多轮对话上下文
+      suggestions: []
+    };
+
+    let historySnapshots = []; // 保存每次推进前的完整快照，支持真实回退
+
+    const SYSTEM_INSTRUCTION = `你现在正在运行竖屏互动电影历史博弈SLG《大明：乾清宫密令》。
+你的身份是：**锦衣卫北镇抚司指挥使**，玩家是刚登基的**崇祯皇帝（朱由检）**。
+
+【严苛铁律】
+1. 绝不OOC：所有口吻、描述、反馈必须是明代内廷/锦衣卫/司礼监风格，绝不出现现代游戏术语或数字数值剧透。
+2. 绝不给现成选项或标准答案：玩家自由追问或下达圣旨，你根据明末历史死局（东林党、阉党余孽、辽东军阀、皇太极、李自成流寇）推演真实连锁反噬与蝴蝶效应。
+3. 追问情报时保持当前时间地点（isNewScene: false），深入揭露朝堂算计、账目黑洞或边关实情；下达圣旨或重大决断时推进剧情（isNewScene: true），给出新的时间地点与画面提示词。
+4. 严格返回 JSON：
+{
+  "isNewScene": boolean,
+  "timeLocation": "字符串",
+  "actTitle": "字符串",
+  "narration": "字符串（1-2句暗黑古风电影镜头与氛围描写）",
+  "dialogue": "字符串（锦衣卫指挥使第一人称汇报/回应，结尾自然请示）",
+  "statusUpdate": {
+    "treasury": "6字以内模糊描述",
+    "donglin": "6字以内模糊描述",
+    "eunuch": "6字以内模糊描述",
+    "qing": "6字以内模糊描述",
+    "rebel": "6字以内模糊描述"
+  },
+  "chronicleEntry": "字符串（重要决断或反噬摘要，可为空）",
+  "imagePrompt": "英文竖屏古风电影画面描述（无文字）",
+  "suggestions": ["短追问1", "短追问2", "短追问3"]
+}`;
+
+    // =========================================================
+    // 烛火微尘 Canvas 粒子
+    // =========================================================
+    const dustCanvas = document.getElementById("dust-canvas");
+    const dCtx = dustCanvas.getContext("2d");
+    let dustList = [];
+
+    function syncCanvasSize() {
+      const stage = dustCanvas.parentElement;
+      if (!stage) return;
+      dustCanvas.width = stage.clientWidth;
+      dustCanvas.height = stage.clientHeight;
+      const targetCount = Math.max(18, Math.floor((dustCanvas.width * dustCanvas.height) / 5500));
+      dustList = Array.from({ length: targetCount }, () => ({
+        x: Math.random() * dustCanvas.width,
+        y: Math.random() * dustCanvas.height,
+        r: Math.random() * 1.6 + 0.5,
+        vx: (Math.random() - 0.5) * 0.2,
+        vy: -(Math.random() * 0.28 + 0.08),
+        a: Math.random() * 0.55 + 0.15
+      }));
+    }
+
+    function loopDust() {
+      if (dustCanvas.width && dustCanvas.height) {
+        dCtx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
+        for (const p of dustList) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -6) { p.y = dustCanvas.height + 6; p.x = Math.random() * dustCanvas.width; }
+          if (p.x < -6) p.x = dustCanvas.width + 6;
+          if (p.x > dustCanvas.width + 6) p.x = -6;
+          dCtx.beginPath();
+          dCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          dCtx.fillStyle = `rgba(240, 210, 117, ${p.a})`;
+          dCtx.fill();
+        }
+      }
+      requestAnimationFrame(loopDust);
+    }
+
+    // =========================================================
+    // 宫廷音效（Web Audio 合成，无外部音频链接）
+    // =========================================================
+    let audioCtx = null;
+    let soundOn = true;
+
+    function playTone(kind = "tap") {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        if (kind === "seal") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(125, now);
+          osc.frequency.exponentialRampToValueAtTime(40, now + 0.15);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+        } else if (kind === "incense") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(180, now + 0.25);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(130, now + 0.07);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        }
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      } catch (_) {}
+    }
+
+    function toggleAudio() {
+      soundOn = !soundOn;
+      document.getElementById("sound-btn").textContent = soundOn ? "🔊" : "🔇";
+      playTone("tap");
+    }
+
+    // =========================================================
+    // 网络请求（带指数退避与严格容错）
+    // =========================================================
+    async function postJsonRetry(url, payload, retries = 2) {
+      let wait = 800;
+      for (let i = 0; i <= retries; i++) {
+        try {
+          const resp = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!resp.ok) throw new Error(`Status ${resp.status}`);
+          return await resp.json();
+        } catch (err) {
+          if (i === retries) throw err;
+          await new Promise(r => setTimeout(r, wait));
+          wait *= 2;
+        }
+      }
+    }
+
+    async function renderSceneArtwork(promptText) {
+      if (!promptText) return;
+      const badge = document.getElementById("art-status-badge");
+      badge.classList.remove("hidden");
+      try {
+        const fullPrompt = `${promptText}, vertical 9:16 composition, dark Ming dynasty imperial film still, obsidian black, deep crimson, antique gold, flickering candlelight, dramatic shadows, no text, no watermark`;
+        const data = await postJsonRetry(IMAGE_API_URL, {
+          contents: [{ parts: [{ text: fullPrompt }] }],
+          generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
+        }, 1);
+        const b64 = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+        if (b64) {
+          const url = `data:image/png;base64,${b64}`;
+          applyImageUrl(url);
+        }
+      } catch (_) {
+        // 降级保留优雅古风暗调底图，不阻断剧情
+      } finally {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function applyImageUrl(url) {
+      if (!url) {
+        document.getElementById("bg-layer-a").classList.remove("active");
+        document.getElementById("bg-layer-b").classList.remove("active");
+        state.currentImageUrl = "";
+        return;
+      }
+      state.currentImageUrl = url;
+      const nextKey = state.activeBgLayer === "a" ? "b" : "a";
+      const curEl = document.getElementById(`bg-layer-${state.activeBgLayer}`);
+      const nextEl = document.getElementById(`bg-layer-${nextKey}`);
+      nextEl.src = url;
+      nextEl.onload = () => {
+        nextEl.classList.add("active");
+        curEl.classList.remove("active");
+        state.activeBgLayer = nextKey;
+      };
+    }
+
+    // =========================================================
+    // 历史快照保存与“龙涎逆旅香”真实回退
+    // =========================================================
+    function saveSnapshot() {
+      historySnapshots.push({
+        act: state.act,
+        timeLocation: state.timeLocation,
+        currentImageUrl: state.currentImageUrl,
+        status: { ...state.status },
+        chronicle: state.chronicle.map(c => ({ ...c })),
+        messages: state.messages.map(m => ({ ...m })),
+        chatHistory: JSON.parse(JSON.stringify(state.chatHistory)),
+        suggestions: [...state.suggestions]
+      });
+    }
+
+    function triggerIncenseRollback() {
+      playTone("incense");
+      if (state.isBusy) return;
+      if (historySnapshots.length === 0) {
+        pushLocalNote("司礼监回禀", "圣驾初临乾清宫，尚无前尘旧事可回溯。");
+        return;
+      }
+      if (state.items.incense <= 0) {
+        pushLocalNote("司礼监回禀", "龙涎逆旅香已然燃尽，请至【内帑密库】供奉请香。");
+        openDrawer("vault");
+        return;
+      }
+
+      state.items.incense -= 1;
+      const prev = historySnapshots.pop();
+
+      state.act = prev.act;
+      state.timeLocation = prev.timeLocation;
+      state.status = { ...prev.status };
+      state.chronicle = prev.chronicle;
+      state.messages = prev.messages;
+      state.chatHistory = prev.chatHistory;
+      state.suggestions = prev.suggestions;
+
+      applyImageUrl(prev.currentImageUrl);
+      rebuildMessagesDom();
+      pushLocalNote("龙涎逆旅香燃起", "青烟袅袅，前尘旧梦逆转重来，方才那一着朱批已作废。");
+      syncAllUI();
+    }
+
+    // =========================================================
+    // 其余内廷法器：【血诏飞鱼令】与【内帑金锭】
+    // =========================================================
+    function triggerBloodEdict() {
+      playTone("seal");
+      if (state.isBusy) return;
+      if (state.items.edict <= 0) {
+        pushLocalNote("北镇抚司回禀", "血诏飞鱼令已用罄，可前往【内帑密库】请取。");
+        openDrawer("vault");
+        return;
+      }
+      state.items.edict -= 1;
+      syncAllUI();
+      sendUserCommand("【颁下血诏飞鱼令】调动北镇抚司死士彻查暗桩，务必将眼前潜伏的暗算阴谋与各方真实图谋一并逼出！");
+    }
+
+    function triggerTreasuryIngot() {
+      playTone("seal");
+      if (state.isBusy) return;
+      if (state.items.ingot <= 0) {
+        pushLocalNote("内帑监回禀", "内帑金锭已尽，可前往【内帑密库】模拟供奉补充。");
+        openDrawer("vault");
+        return;
+      }
+      state.items.ingot -= 1;
+      state.status.treasury = "密银暂济";
+      state.chronicle.unshift({
+        time: state.timeLocation,
+        text: "启开江南暗仓内帑金锭，暂解眼前燃眉之急。"
+      });
+      pushLocalNote("内帑金锭入账", "内廷密仓调拨现银救急，朝堂一时稍稳，然暗仓底蕴亦浅了一分。");
+      syncAllUI();
+    }
+
+    function simulatePurchase(packId) {
+      playTone("seal");
+      if (packId === "incense_pack") {
+        state.items.incense += 3;
+        state.items.edict += 2;
+        pushLocalNote("司礼监供奉已成", "御赐龙涎悔批匣入库：得【龙涎逆旅香 ×3】、【血诏飞鱼令 ×2】。");
+      } else {
+        state.items.ingot += 3;
+        state.items.incense += 2;
+        state.items.edict += 2;
+        pushLocalNote("江南密银已至", "江南暗仓密银匣入库：得【内帑金锭 ×3】、【龙涎逆旅香 ×2】、【血诏飞鱼令 ×2】。");
+      }
+      syncAllUI();
+    }
+
+    // =========================================================
+    // 对话流与 UI 同步
+    // =========================================================
+    function esc(s) {
+      const d = document.createElement("div");
+      d.textContent = s || "";
+      return d.innerHTML;
+    }
+
+    function createMessageElement(m) {
+      const el = document.createElement("div");
+      el.className = "msg-item flex flex-col";
+
+      if (m.role === "divider") {
+        el.innerHTML = `
+          <div class="my-1 flex items-center gap-2">
+            <div class="flex-1 h-px bg-[#D4AF37]/30"></div>
+            <span class="px-2.5 py-0.5 rounded-full bg-black/70 border border-[#D4AF37]/35 text-[10px] text-[#F0D275] tracking-[0.15em]">${esc(m.dialogue)}</span>
+            <div class="flex-1 h-px bg-[#D4AF37]/30"></div>
+          </div>
+        `;
+      } else if (m.role === "emperor") {
+        el.innerHTML = `
+          <div class="self-end max-w-[86%] rounded-2xl rounded-tr-sm px-3.5 py-2 bg-gradient-to-br from-[#6E1717] to-[#290909] border border-[#D4AF37]/50 shadow">
+            <div class="text-[9px] text-[#F0D275]/85 font-bold tracking-[0.18em] mb-0.5">朕 · 密旨</div>
+            <div class="text-xs sm:text-sm text-[#FFF6E5] leading-relaxed whitespace-pre-line">${esc(m.dialogue)}</div>
+          </div>
+        `;
+      } else if (m.role === "note") {
+        el.innerHTML = `
+          <div class="self-center max-w-[92%] rounded-xl px-3 py-1.5 bg-[#2A1B12]/80 border border-[#D4AF37]/35 text-[11px] text-[#F0D275] text-center">
+            <span class="font-bold mr-1">[${esc(m.label || "内廷记事")}]</span>${esc(m.dialogue)}
+          </div>
+        `;
+      } else {
+        const nar = m.narration
+          ? `<div class="text-[11px] italic text-[#EFE2C6]/70 border-l-2 border-[#D4AF37]/50 pl-2.5 mb-1.5 leading-snug">${esc(m.narration)}</div>`
+          : "";
+        el.innerHTML = `
+          <div class="self-start max-w-[94%] rounded-2xl rounded-tl-sm px-3.5 py-2.5 glass-card">
+            <div class="text-[10px] font-bold text-[#F0D275] tracking-[0.16em] mb-1">锦衣卫北镇抚司指挥使</div>
+            ${nar}
+            <div class="text-xs sm:text-sm text-[#EFE2C6] leading-relaxed whitespace-pre-line">${esc(m.dialogue)}</div>
+          </div>
+        `;
+      }
+      return el;
+    }
+
+    function appendMsg(msgObj) {
+      state.messages.push(msgObj);
+      const stream = document.getElementById("dialogue-stream");
+      stream.appendChild(createMessageElement(msgObj));
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function pushLocalNote(label, text) {
+      appendMsg({ role: "note", label, dialogue: text });
+    }
+
+    function rebuildMessagesDom() {
+      const stream = document.getElementById("dialogue-stream");
+      stream.innerHTML = "";
+      state.messages.forEach(m => stream.appendChild(createMessageElement(m)));
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function renderSuggestions() {
+      const box = document.getElementById("quick-suggestions");
+      const list = state.suggestions.length
+        ? state.suggestions
+        : ["查清东林党夜宴所谋", "核查户部现银底账", "审阅辽东八百里加急"];
+      box.innerHTML = list.map(t => `
+        <button type="button" onclick="quickAsk(this.dataset.q)" data-q="${esc(t)}" class="shrink-0 px-2.5 py-1 rounded-full bg-[#19120E] border border-[#D4AF37]/30 text-[10px] text-[#EFE2C6] active:scale-95">
+          ${esc(t)}
+        </button>
+      `).join("");
+    }
+
+    function syncAllUI() {
+      document.getElementById("scene-subtitle").textContent = `第 ${state.act} 幕 · ${state.timeLocation}`;
+      document.getElementById("count-incense").textContent = `×${state.items.incense}`;
+      document.getElementById("count-edict").textContent = `×${state.items.edict}`;
+      document.getElementById("count-ingot").textContent = `×${state.items.ingot}`;
+      document.getElementById("vault-incense").textContent = state.items.incense;
+      document.getElementById("vault-edict").textContent = state.items.edict;
+      document.getElementById("vault-ingot").textContent = state.items.ingot;
+      document.getElementById("snapshot-count").textContent = historySnapshots.length;
+      document.getElementById("rollback-btn").disabled = historySnapshots.length === 0 || state.isBusy;
+
+      document.getElementById("st-treasury").textContent = state.status.treasury;
+      document.getElementById("st-donglin").textContent = state.status.donglin;
+      document.getElementById("st-eunuch").textContent = state.status.eunuch;
+      document.getElementById("st-qing").textContent = state.status.qing;
+      document.getElementById("st-rebel").textContent = state.status.rebel;
+
+      const cBox = document.getElementById("dossier-chronicle");
+      cBox.innerHTML = state.chronicle.map(c => `
+        <div class="p-2.5 rounded-xl bg-black/50 border border-[#D4AF37]/20">
+          <div class="text-[10px] text-[#F0D275]/80 font-bold mb-0.5">${esc(c.time)}</div>
+          <div class="text-[#EFE2C6] leading-snug">${esc(c.text)}</div>
+        </div>
+      `).join("");
+
+      renderSuggestions();
+    }
+
+    function setBusyState(busy) {
+      state.isBusy = busy;
+      document.getElementById("send-btn").disabled = busy;
+      document.getElementById("user-input").disabled = busy;
+      document.getElementById("rollback-btn").disabled = busy || historySnapshots.length === 0;
+      document.getElementById("busy-label").classList.toggle("hidden", !busy);
+    }
+
+    // =========================================================
+    // 剧情推演（含本地历史死局离线降级，确保无网络或无Key时依然能玩）
+    // =========================================================
+    function buildFallbackReply(userText) {
+      const isAction = /杀|诛|抄|调|派|旨|令|斩|免|撤|议和|战|打|放|押/.test(userText);
+      if (isAction) {
+        state.act += 1;
+        const nextLoc = `崇祯元年 · 宫城风雪夜（第${state.act}幕）`;
+        return {
+          isNewScene: true,
+          timeLocation: nextLoc,
+          actTitle: `第 ${state.act} 幕`,
+          narration: "殿外更鼓沉闷，烛泪顺着鎏金铜台缓缓淌落，飞鱼服上的暗纹在火光中若隐若现。",
+          dialogue: `臣已遵旨行事。然而圣旨刚出宫门，朝堂与边关便已起了波澜——既有旧势力暗中串联抗拒，又有风声悄然传往关外与西北。\n\n陛下，眼下局势又紧了一分，下一步还请明示。`,
+          statusUpdate: {
+            treasury: "入不敷出",
+            donglin: "各怀心思",
+            eunuch: "暗中自保",
+            qing: "伺机而动",
+            rebel: "星火渐起"
+          },
+          chronicleEntry: `降旨：“${userText.slice(0, 24)}”，朝野暗流随之翻涌。`,
+          imagePrompt: "Ming dynasty imperial palace hall at night, flickering red candles, dark robes, rain and wind outside",
+          suggestions: ["查清谁在阳奉阴违", "追问辽东防线实况", "密探陕北饥民动向"]
+        };
+      }
+      return {
+        isNewScene: false,
+        timeLocation: state.timeLocation,
+        actTitle: `第 ${state.act} 幕`,
+        narration: "锦衣卫指挥使俯身再近半尺，压低了声音，生怕隔墙有耳。",
+        dialogue: "回禀陛下，臣方才又核对了几处暗桩。朝中表面一片恭顺，实则各怀算计；户部账目遮遮掩掩，辽东粮饷更是牵一发而动全身。\n\n陛下若要定计，只需一句话，臣即刻去办。",
+        statusUpdate: state.status,
+        chronicleEntry: "",
+        imagePrompt: "",
+        suggestions: ["拟旨整肃朝纲", "先稳住辽东军心", "暗查府库私藏"]
+      };
+    }
+
+    async function sendUserCommand(rawText) {
+      const text = (rawText || "").trim();
+      if (!text || state.isBusy) return;
+
+      playTone("seal");
+      saveSnapshot();
+      setBusyState(true);
+      appendMsg({ role: "emperor", dialogue: text });
+      syncAllUI();
+
+      state.chatHistory.push({
+        role: "user",
+        parts: [{ text: `【时地：${state.timeLocation}】【态势：${JSON.stringify(state.status)}】\n皇帝：${text}` }]
+      });
+
+      let parsed = null;
+      try {
+        const res = await postJsonRetry(TEXT_API_URL, {
+          systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+          contents: state.chatHistory,
+          generationConfig: { responseMimeType: "application/json", temperature: 0.85 }
+        }, 1);
+        const raw = res?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        try {
+          parsed = JSON.parse(raw);
+        } catch (_) {
+          const m = raw.match(/\{[\s\S]*\}/);
+          if (m) parsed = JSON.parse(m[0]);
+        }
+        if (parsed && parsed.dialogue) {
+          state.chatHistory.push({ role: "model", parts: [{ text: raw }] });
+        } else {
+          parsed = null;
+        }
+      } catch (_) {
+        parsed = null;
+      }
+
+      if (!parsed) {
+        parsed = buildFallbackReply(text);
+        state.chatHistory.push({ role: "model", parts: [{ text: JSON.stringify(parsed) }] });
+      }
+
+      if (parsed.isNewScene && parsed.timeLocation) {
+        state.act += 1;
+        state.timeLocation = parsed.timeLocation;
+        appendMsg({ role: "divider", dialogue: `${parsed.actTitle || `第 ${state.act} 幕`} · ${state.timeLocation}` });
+        if (parsed.imagePrompt) {
+          renderSceneArtwork(parsed.imagePrompt);
+        }
+      }
+
+      if (parsed.statusUpdate) {
+        state.status = { ...state.status, ...parsed.statusUpdate };
+      }
+      if (parsed.chronicleEntry && parsed.chronicleEntry.trim()) {
+        state.chronicle.unshift({ time: state.timeLocation, text: parsed.chronicleEntry.trim() });
+      }
+      if (Array.isArray(parsed.suggestions) && parsed.suggestions.length) {
+        state.suggestions = parsed.suggestions.slice(0, 3);
+      }
+
+      playTone("tap");
+      appendMsg({
+        role: "jinyiwei",
+        narration: parsed.narration || "",
+        dialogue: parsed.dialogue
+      });
+
+      setBusyState(false);
+      syncAllUI();
+      document.getElementById("user-input").focus();
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById("user-input");
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = "";
+      inp.style.height = "auto";
+      sendUserCommand(val);
+    }
+
+    function handleInputKeydown(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        handleFormSubmit(e);
+      }
+    }
+
+    function quickAsk(q) {
+      if (state.isBusy || !q) return;
+      sendUserCommand(q);
+    }
+
+    // =========================================================
+    // 抽屉与重开弹窗
+    // =========================================================
+    function openDrawer(which) {
+      playTone("tap");
+      document.getElementById("drawer-backdrop").classList.remove("hidden");
+      document.getElementById("dossier-drawer").classList.toggle("closed", which !== "dossier");
+      document.getElementById("vault-drawer").classList.toggle("closed", which !== "vault");
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawer-backdrop").classList.add("hidden");
+      document.getElementById("dossier-drawer").classList.add("closed");
+      document.getElementById("vault-drawer").classList.add("closed");
+    }
+
+    function openConfirmReset() {
+      playTone("tap");
+      document.getElementById("reset-confirm-modal").classList.remove("hidden");
+    }
+
+    function closeConfirmReset() {
+      document.getElementById("reset-confirm-modal").classList.add("hidden");
+    }
+
+    // =========================================================
+    // 开局初始化
+    // =========================================================
+    function initSession() {
+      closeDrawer();
+      historySnapshots = [];
+      state = {
+        act: 1,
+        timeLocation: "天启七年秋 · 乾清宫暖阁深夜",
+        activeBgLayer: "a",
+        currentImageUrl: "",
+        isBusy: false,
+        items: { incense: 2, edict: 2, ingot: 1 },
+        status: {
+          treasury: "内帑拮据",
+          donglin: "暗中串联",
+          eunuch: "惊惶未定",
+          qing: "虎视眈眈",
+          rebel: "暗流涌动"
+        },
+        chronicle: [
+          {
+            time: "天启七年秋 · 乾清宫",
+            text: "初登大宝，内廷与朝堂暗涌，锦衣卫指挥使深夜入殿密奏。"
+          }
+        ],
+        messages: [],
+        chatHistory: [],
+        suggestions: [
+          "查清东林党夜宴所谋",
+          "核查户部现银底账",
+          "审阅辽东八百里加急"
+        ]
+      };
+
+      applyImageUrl("");
+      document.getElementById("dialogue-stream").innerHTML = "";
+
+      const startNarration = "秋雨敲打着乾清宫琉璃檐角，龙涎香混着湿冷气息弥漫暖阁。玄色飞鱼服掠过烛影，锦衣卫指挥使单膝跪在御案前。";
+      const startDialogue = "陛下，魏忠贤虽已自缢，但宫里和朝堂的暗流比外头的雨还急。\n\n臣今夜截获两桩要事：东林御史连夜聚会，明日早朝恐借清君侧之名夺权；司礼监与东厂旧部仍在观望陛下如何发落。且辽东八百里加急已至，户部却哭诉国库难支。\n\n陛下今晚先查哪一处，还是明日早朝便要动刀？";
+
+      appendMsg({ role: "divider", dialogue: "第一幕 · 天启七年秋 · 乾清宫暖阁深夜" });
+      appendMsg({ role: "jinyiwei", narration: startNarration, dialogue: startDialogue });
+
+      state.chatHistory.push({
+        role: "model",
+        parts: [{
+          text: JSON.stringify({
+            isNewScene: false,
+            timeLocation: state.timeLocation,
+            actTitle: "第一幕",
+            narration: startNarration,
+            dialogue: startDialogue,
+            statusUpdate: state.status,
+            chronicleEntry: "",
+            imagePrompt: "",
+            suggestions: state.suggestions
+          })
+        }]
+      });
+
+      syncAllUI();
+      renderSceneArtwork("Late night Qianqing Palace Ming dynasty imperial study, flickering red candles, dark wood pillars, flying fish robe silhouette kneeling in shadows, rainy window lattice");
+    }
+
+    window.addEventListener("resize", syncCanvasSize);
+    window.addEventListener("load", () => {
+      syncCanvasSize();
+      loopDust();
+      initSession();
+    });
+  </script>
+</body>
+</html>
